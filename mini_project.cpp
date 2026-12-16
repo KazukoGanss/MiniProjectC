@@ -595,6 +595,10 @@ bool prosesKembali(int idAnggota, const string &kode) {
     hapusPinjamAnggota(ia, kode);
     cout << "Buku \"" << buku[ib].judul << "\" berhasil dikembalikan oleh " << anggota[ia].nama << ".\n";
     prosesAntrian(kode);
+    // Jatah pinjam anggota ini berkurang, jadi antrian buku lain yang tertunda ikut diperiksa
+    for (int i = 0; i < jumlahBuku; i++) {
+        prosesAntrian(buku[i].kode);
+    }
     return true;
 }
 
@@ -794,6 +798,10 @@ void batalkanPinjamTerakhir() {
     jumlahRiwayat--;
     int ia = cariAnggota(terakhir.idAnggota);
     if (ia != -1 && anggotaMemegang(ia, terakhir.kode)) {
+        // Peminjaman yang dibatalkan tidak dihitung pada buku terpopuler
+        long long langkah = 0;
+        int ib = cariLinearKode(buku, jumlahBuku, terakhir.kode, langkah);
+        buku[ib].jumlahPinjam--;
         prosesKembali(terakhir.idAnggota, terakhir.kode);
     } else {
         cout << "Peminjaman tersebut sudah dikembalikan sebelumnya. Riwayat dihapus.\n";
@@ -950,14 +958,14 @@ void analisisPerforma() {
 
 void isiDataContoh() {
     cout << "Memuat data contoh...\n";
-    tambahBuku("B001", "The Great Gatsby", "F. Scott Fitzgerald", 1925);
-    tambahBuku("B002", "To Kill a Mockingbird", "Harper Lee", 1960);
-    tambahBuku("B003", "1984", "George Orwell", 1949);
-    tambahBuku("B004", "Pride and Prejudice", "Jane Austen", 1813);
-    tambahBuku("B005", "The Catcher in the Rye", "J.D. Salinger", 1951);
-    tambahBuku("B006", "Harry Potter and the Philosopher's Stone", "J.K. Rowling", 1997);
-    tambahBuku("B007", "The Lord of the Rings", "J.R.R. Tolkien", 1954);
-    tambahBuku("B008", "The Hobbit", "J.R.R. Tolkien", 1937);
+    tambahBuku("B001", "Laut Bercerita", "Leila S. Chudori", 2017);
+    tambahBuku("B002", "Seporsi Mie Ayam Sebelum Mati", "Brian Khrisna", 2025);
+    tambahBuku("B003", "Pareidolia", "Tere Liye", 2026);
+    tambahBuku("B004", "Sang Eksekutor", "Tere Liye", 2026);
+    tambahBuku("B005", "3726 MDPL", "Nurwina Sari", 2024);
+    tambahBuku("B006", "Dream Notes: Kilau & Gadang di Dunia Imaji", "J.S. Khairen", 2026);
+    tambahBuku("B007", "Funiculi Funicula", "Toshikazu Kawaguchi", 2021);
+    tambahBuku("B008", "Filosofi Teras", "Henry Manampiring", 2018);
     tambahAnggota("Alice Johnson");
     tambahAnggota("Bob Smith");
     tambahAnggota("Charlie Brown");
