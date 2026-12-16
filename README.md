@@ -103,33 +103,6 @@ Program manajemen perpustakaan sederhana yang berjalan di terminal. Seluruh stru
 | Riwayat peminjaman | Array dengan operasi push dan pop |
 | Buku terpopuler | Selection Sort pada salinan data |
 
-```mermaid
-classDiagram
-    class Buku {
-        +string kode
-        +string judul
-        +string penulis
-        +int tahun
-        +bool dipinjam
-        +int jumlahPinjam
-    }
-    class Anggota {
-        +int id
-        +string nama
-        +int jumlahPinjam
-        +string daftarKode[5]
-    }
-    class Transaksi {
-        +int idAnggota
-        +string kode
-    }
-    Anggota "1" --> "0..5" Buku : meminjam
-    Transaksi ..> Anggota : idAnggota
-    Transaksi ..> Buku : kode
-```
-
-> `Transaksi` dipakai untuk dua struktur sekaligus: **antrian tunggu** dan **riwayat peminjaman**.
-
 <a id="algoritma-yang-digunakan"></a>
 ## <img src="https://api.iconify.design/lucide/cpu.svg?color=%230969da" width="20" height="20" align="top" alt=""> Algoritma yang Digunakan
 
